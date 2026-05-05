@@ -8,25 +8,21 @@ import org.jfree.data.category.DefaultCategoryDataset;
 public class Main {
 
     public static void main(String[] args) {
-        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
-        float wert = 0;
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
         for (int i = 1; i <= 1000; i++) {
 
-            int block = i/100;
+            double rechteck = rechteckFunktion(i);
+            double sinus = sinusFunktion(i);
 
-            if (block % 2 == 1) {
-                wert = 100;
-            } else {
-                wert = 0;
-            }
-
-            dataset.addValue(wert, "Park", String.valueOf(i));
+            dataset.addValue(rechteck, "Rechteck", String.valueOf(i));
+            dataset.addValue(sinus, "Sinus", String.valueOf(i));
         }
 
+        // Chart erstellen
         JFreeChart chart = ChartFactory.createLineChart(
-                "Rechteck",
+                "Signale",
                 "Zeit",
                 "miliVolt",
                 dataset
@@ -35,5 +31,16 @@ public class Main {
         ChartFrame frame = new ChartFrame("Mein Graph", chart);
         frame.pack();
         frame.setVisible(true);
+    }
+
+    public static double rechteckFunktion(int i) {
+        int block = i / 100;
+        return (block % 2 == 1) ? 100 : 0;
+    }
+
+    public static double sinusFunktion(int i) {
+        double amplitude = 100;
+        double frequenz = 0.01;
+        return amplitude * Math.sin(frequenz * i);
     }
 }
