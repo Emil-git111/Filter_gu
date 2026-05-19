@@ -9,38 +9,39 @@ public class Main {
 
     public static void main(String[] args) {
 
-        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        DefaultCategoryDataset daten = new DefaultCategoryDataset();
+
+        sinusfunktion sinus = new sinusfunktion(100, 0.04);
+        dreiecksfunktion dreieck = new dreiecksfunktion(100, 0.004);
+        rechteckfunktion rechteck = new rechteckfunktion(100, 0.01);
+
+        tiefpassfilter gefiltertsinus = new tiefpassfilter(sinus, 0.1);
+        tiefpassfilter Gefiltertdreick = new tiefpassfilter(dreieck, 0.01);
+        tiefpassfilter Gefiltertrech = new tiefpassfilter(rechteck, 0.01);
+
+
+
 
         for (int i = 1; i <= 1000; i++) {
 
-            double rechteck = rechteckFunktion(i);
-            double sinus = sinusFunktion(i);
+            daten.addValue(sinus.getWert(i), "Sinus", String.valueOf(i));
+//            daten.addValue(dreieck.getWert(i), "Dreieck", String.valueOf(i));
+//            daten.addValue(rechteck.getWert(i), "Rechteck", String.valueOf(i));
 
-            dataset.addValue(rechteck, "Rechteck", String.valueOf(i));
-            dataset.addValue(sinus, "Sinus", String.valueOf(i));
+            daten.addValue(gefiltertsinus.getWert(i), "Gefiltertsin", String.valueOf(i));
+//            daten.addValue(Gefiltertdreick.getWert(i), "Gefiltertdreick", String.valueOf(i));
+//            daten.addValue(Gefiltertrech.getWert(i), "Gefiltertrech", String.valueOf(i));
         }
 
-        // Chart erstellen
-        JFreeChart chart = ChartFactory.createLineChart(
+        JFreeChart diagramm = ChartFactory.createLineChart(
                 "Signale",
                 "Zeit",
-                "miliVolt",
-                dataset
+                "Millivolt",
+                daten
         );
 
-        ChartFrame frame = new ChartFrame("Mein Graph", chart);
-        frame.pack();
-        frame.setVisible(true);
-    }
-
-    public static double rechteckFunktion(int i) {
-        int block = i / 100;
-        return (block % 2 == 1) ? 100 : 0;
-    }
-
-    public static double sinusFunktion(int i) {
-        double amplitude = 100;
-        double frequenz = 0.01;
-        return amplitude * Math.sin(frequenz * i);
+        ChartFrame fenster = new ChartFrame("Mein Graph", diagramm);
+        fenster.pack();
+        fenster.setVisible(true);
     }
 }
